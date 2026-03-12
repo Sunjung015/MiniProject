@@ -1,0 +1,217 @@
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap');
+
+:root {
+    --bg-color: #0b0f19;
+    --panel-bg: #111827;
+    --text-main: #e2e8f0;
+    --text-muted: #94a3b8;
+    --primary: #3b82f6;
+    --primary-hover: #2563eb;
+    --accent: #0ea5e9;
+    --danger: #ef4444;
+    --success: #10b981;
+    --border: #1e293b;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Kanit', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+}
+
+a {
+    color: var(--primary);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: var(--primary-hover);
+}
+
+h2,
+h3 {
+    color: #fff;
+    margin-top: 0;
+}
+
+/* Navbar */
+nav {
+    background: var(--panel-bg) !important;
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+}
+
+nav a {
+    color: var(--text-main) !important;
+    transition: color 0.2s;
+}
+
+nav a:hover {
+    color: var(--primary) !important;
+}
+
+/* Tables */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--panel-bg);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--border) !important;
+    margin-top: 15px;
+}
+
+th,
+td {
+    padding: 12px 15px !important;
+    border: 1px solid var(--border) !important;
+    text-align: left;
+}
+
+th {
+    background-color: rgba(59, 130, 246, 0.1) !important;
+    color: var(--primary) !important;
+    font-weight: 500;
+    text-transform: uppercase;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+}
+
+tr:nth-child(even) {
+    background-color: #0f172a !important;
+}
+
+tr:hover {
+    background-color: #1e293b !important;
+}
+
+/* Forms & Inputs */
+input[type="text"],
+input[type="password"],
+input[type="number"],
+select {
+    background-color: #1e293b !important;
+    border: 1px solid var(--border) !important;
+    color: var(--text-main) !important;
+    padding: 10px 15px !important;
+    border-radius: 6px !important;
+    outline: none;
+    font-family: inherit;
+    font-size: 16px;
+    width: 100%;
+    /* เพิ่มให้เต็มกรอบ */
+    transition: border-color 0.2s, box-shadow 0.2s;
+    box-sizing: border-box;
+}
+
+input:focus,
+select:focus {
+    border-color: var(--primary) !important;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2) !important;
+}
+
+/* Buttons */
+button,
+.btn {
+    background-color: var(--primary) !important;
+    color: white !important;
+    border: none !important;
+    padding: 10px 20px !important;
+    border-radius: 6px !important;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 500;
+    transition: background-color 0.2s, transform 0.1s;
+    display: inline-block;
+    text-align: center;
+    text-decoration: none;
+    line-height: normal;
+}
+
+button:hover,
+.btn:hover {
+    background-color: var(--primary-hover) !important;
+}
+
+button:active,
+.btn:active {
+    transform: scale(0.98);
+}
+
+.btn-danger {
+    background-color: var(--danger) !important;
+}
+
+.btn-danger:hover {
+    background-color: #dc2626 !important;
+}
+
+.btn-success {
+    background-color: var(--success) !important;
+}
+
+.btn-success:hover {
+    background-color: #059669 !important;
+}
+
+.btn-sm {
+    padding: 6px 12px !important;
+    font-size: 14px;
+}
+
+/* Utility classes */
+hr {
+    border: 0;
+    height: 1px;
+    background: var(--border);
+    margin: 20px 0;
+}
+
+/* Specific component overrides */
+.login-container {
+    max-width: 400px;
+    margin: 100px auto;
+    padding: 40px;
+    background-color: var(--panel-bg);
+    border-radius: 16px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--border);
+    text-align: center;
+}
+
+.report-summary {
+    background-color: rgba(59, 130, 246, 0.1) !important;
+    border: 1px solid var(--primary) !important;
+}
+
+.report-summary h3 {
+    color: var(--primary) !important;
+}
+
+/* Hide some inline colors from old styling */
+[style*="color: gray"] {
+    color: var(--text-muted) !important;
+}
+
+[style*="background-color: #f2f2f2"],
+[style*="background-color: #f8dbb1"],
+[style*="background-color: #ddd"] {
+    background-color: var(--panel-bg) !important;
+}
+
+[style*="color: #d9534f"] {
+    color: var(--danger) !important;
+}
+
+[style*="background-color: #28a745"] {
+    background-color: var(--success) !important;
+}
+
+[style*="background-color: #007bff"] {
+    background-color: var(--primary) !important;
+}

@@ -1,0 +1,62 @@
+<%- include("../partials/navbar") %>
+
+    <div style="padding:20px;">
+        <h2>📦 รายการสินค้า</h2>
+
+        <a href="/products/add">➕ เพิ่มสินค้า</a>
+
+        <table border="1" cellpadding="10">
+            <tr>
+                <th style="width: 60px; text-align: center;">รูปภาพ</th>
+                <th>ชื่อสินค้า</th>
+                <th>ราคาทุน</th>
+                <th>ราคาขาย</th>
+                <th>คงเหลือ</th>
+                <th>หมวดหมู่</th>
+                <th>จัดการ</th>
+            </tr>
+
+            <% products.forEach(item=> { %>
+                <tr>
+                    <td style="text-align: center;">
+                        <% if(item.imageUrl) { %>
+                            <img src="<%= item.imageUrl %>" alt="<%= item.name %>"
+                                style="max-width: 50px; max-height: 50px; object-fit: cover; border-radius: 4px;">
+                            <% } else { %>
+                                <div
+                                    style="width: 50px; height: 50px; background-color: #ddd; display: flex; align-items: center; justify-content: center; border-radius: 4px; color: #888; font-size: 10px; margin: 0 auto;">
+                                    ไม่มีรูป</div>
+                                <% } %>
+                    </td>
+                    <td>
+                        <%= item.name %>
+                    </td>
+                    <td>
+                        <%= item.costPrice %> บาท
+                    </td>
+                    <td>
+                        <%= item.sellingPrice %> บาท
+                    </td>
+                    <td>
+                        <%= item.stock %>
+                    </td>
+                    <td>
+                        <%= item.category || "ไม่มีหมวดหมู่" %>
+                    </td>
+                    <td>
+                        <a href="/products/delete/<%= item._id %>" onclick="return confirm('ลบจริงไหม?')">
+                            ❌ ลบ
+                        </a>
+                    </td>
+
+                    <td>
+                        <form action="/pos/sell" method="POST" style="display:inline;">
+                            <input type="hidden" name="productId" value="<%= item._id %>">
+                            <input type="number" name="quantity" min="1" required style="width:60px;">
+                            <button type="submit">ขาย</button>
+                        </form>
+                    </td>
+                </tr>
+                <% }) %>
+        </table>
+    </div>

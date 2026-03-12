@@ -1,0 +1,38 @@
+<%- include("../partials/navbar") %>
+
+    <div class="login-container" style="max-width: 600px; margin-top: 40px; text-align: left;">
+        <h2 style="text-align: center; margin-bottom: 24px;">➕ เพิ่มพนักงานใหม่</h2>
+
+        <form action="/employees/add" method="POST">
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; color: var(--text-muted);">Username
+                    (สำหรับเข้าสู่ระบบ):</label>
+                <input type="text" name="username" required>
+            </div>
+
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; color: var(--text-muted);">Password:</label>
+                <input type="password" name="password" required>
+            </div>
+
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; color: var(--text-muted);">ชื่อ-นามสกุล:</label>
+                <input type="text" name="name" required>
+            </div>
+
+            <div style="margin-bottom: 25px;">
+                <label style="display: block; margin-bottom: 5px; color: var(--text-muted);">สิทธิ์การใช้งาน
+                    (Role):</label>
+                <select name="role" required>
+                    <option value="employee">พนักงาน (Employee)</option>
+                    <option value="owner">เจ้าของร้าน (Owner)</option>
+                </select>
+            </div>
+
+            <button type="submit" style="width: 100%;">บันทึกข้อมูลพนักงาน</button>
+
+            <div style="text-align: center; margin-top: 15px;">
+                <a href="/employees" style="color: var(--text-muted); font-size: 14px;">← กลับไปยังรายการพนักงาน</a>
+            </div>
+        </form>
+    </div>

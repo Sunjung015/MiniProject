@@ -1,0 +1,55 @@
+<%- include("../partials/navbar") %>
+
+    <div style="padding:40px; max-width: 1200px; margin: 0 auto;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h2>👥 จัดการข้อมูลพนักงาน</h2>
+            <a href="/employees/add" class="btn btn-primary">➕ เพิ่มพนักงาน</a>
+        </div>
+
+        <table>
+            <tr>
+                <th>Username</th>
+                <th>ชื่อ-นามสกุล</th>
+                <th>สิทธิ์การใช้งาน (Role)</th>
+                <th style="text-align: center;">จัดการ</th>
+            </tr>
+
+            <% employees.forEach(emp=> { %>
+                <tr>
+                    <td>
+                        <%= emp.username %>
+                    </td>
+                    <td>
+                        <%= emp.name %>
+                    </td>
+                    <td>
+                        <% if(emp.role==='owner' ) { %>
+                            <span
+                                style="background: rgba(16, 185, 129, 0.2); color: var(--success); padding: 4px 8px; border-radius: 4px; font-size: 14px;">เจ้าของร้าน</span>
+                            <% } else { %>
+                                <span
+                                    style="background: rgba(59, 130, 246, 0.2); color: var(--primary); padding: 4px 8px; border-radius: 4px; font-size: 14px;">พนักงาน</span>
+                                <% } %>
+                    </td>
+                    <td style="text-align: center;">
+                        <div style="display:flex; gap: 8px; justify-content: center;">
+                            <a href="/employees/edit/<%= emp._id %>" class="btn btn-primary btn-sm">
+                                แก้ไข
+                            </a>
+                            <% if(user && user.id && emp._id && user.id.toString() !==emp._id.toString()) { %>
+                                <a href="/employees/delete/<%= emp._id %>" class="btn btn-danger btn-sm"
+                                    onclick="return confirm('ลบพนักงานคนนี้หรือไม่?')">
+                                    ลบ
+                                </a>
+                                <% } else if (user && user.id && emp._id && user.id.toString()===emp._id.toString()) {
+                                    %>
+                                    <button class="btn btn-sm"
+                                        style="background:#4b5563 !important; cursor:not-allowed;"
+                                        disabled>ลบไม่ได้</button>
+                                    <% } %>
+                        </div>
+                    </td>
+                </tr>
+                <% }) %>
+        </table>
+    </div>

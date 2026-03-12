@@ -1,0 +1,106 @@
+<%- include("../partials/navbar") %>
+
+    <div style="padding:40px; max-width: 1200px; margin: 0 auto;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h2>📊 รายงานยอดขาย</h2>
+        </div>
+
+        <form action="/report" method="GET"
+            style="background-color: var(--panel-bg); padding: 20px; border-radius: 8px; border: 1px solid var(--border); margin-bottom: 20px; display: flex; gap: 15px; align-items: flex-end; flex-wrap: wrap;">
+            <div>
+                <label
+                    style="display: block; margin-bottom: 5px; color: var(--text-muted); font-size: 14px;">ตั้งแต่วันที่:</label>
+                <input type="date" name="startDate" value="<%= startDate %>"
+                    style="width: 200px; padding: 8px 12px; border-radius: 4px; border: 1px solid var(--border); background-color: #1e293b; color: white; color-scheme: dark;">
+            </div>
+
+            <div>
+                <label
+                    style="display: block; margin-bottom: 5px; color: var(--text-muted); font-size: 14px;">ถึงวันที่:</label>
+                <input type="date" name="endDate" value="<%= endDate %>"
+                    style="width: 200px; padding: 8px 12px; border-radius: 4px; border: 1px solid var(--border); background-color: #1e293b; color: white; color-scheme: dark;">
+            </div>
+
+            <div style="display: flex; gap: 10px;">
+                <button type="submit" class="btn btn-primary">🔍 ค้นหา</button>
+                <a href="/report" class="btn" style="background-color: var(--text-muted) !important;">ล้างค่า</a>
+            </div>
+        </form>
+
+        <div class="report-summary" style="padding: 20px; border-radius: 8px; margin-bottom: 30px;">
+            <h3 style="margin: 0;">ยอดขายรวมทั้งหมด: <span style="font-size: 1.25em;">
+                    <%= totalRevenue.toLocaleString() %>
+                </span> บาท</h3>
+        </div>
+
+        <h3>ประวัติการขาย <%= (startDate || endDate) ? '(ตามช่วงเวลาที่ค้นหา)' : '(ทั้งหมด)' %>
+        </h3>
+
+        <% if(sales.length===0){ %>
+            <div
+                style="text-align: center; padding: 40px; background-color: var(--panel-bg); border-radius: 8px; border: 1px solid var(--border);">
+                <p style="color: var(--text-muted); margin: 0; font-size: 18px;">📉 ไม่พบข้อมูลการขายในช่วงเวลานี้</p>
+            </div>
+            <% } else { %>
+                <table>
+                    <tr>
+                        <th>วันที่เวลา</th>
+                        <th>สมาชิก / ประเภทการชำระเงิน</th>
+                        <th>รายการสินค้า</th>
+                        <th style="text-align: right;">ยอดรวม (บาท)</th>
+                    </tr>
+
+                    <% sales.forEach(sale=> { %>
+                        <tr>
+                            <td>
+                                <%= new Date(sale.createdAt).toLocaleString('th-TH') %>
+                                    <div style="font-size: 10px; color: gray; margin-top: 4px;">ID: <%= sale._id %>
+                                    </div>
+                            </td>
+                            <td>
+                                <% if(sale.member) { %>
+                                    <div style="font-weight: 600; color: var(--primary); margin-bottom: 2px;">
+                                        👤 <%= sale.member.name %>
+                                    </div>
+                                    <div style="font-size: 11px; color: #fbbf24; margin-bottom: 5px;">
+                                        ⭐ ได้รับ <%= Math.floor(sale.netAmount / 20) %> แต้ม
+                                    </div>
+                                    <% } %>
+
+                                        <% if(sale.paymentMethod==='transfer' ) { %>
+                                            <span
+                                                style="background: rgba(16, 185, 129, 0.2); color: var(--success); padding: 4px 8px; border-radius: 4px; font-size: 12px;">โอนเงิน</span>
+                                            <% } else { %>
+                                                <span
+                                                    style="background: rgba(59, 130, 246, 0.2); color: var(--primary); padding: 4px 8px; border-radius: 4px; font-size: 12px;">เงินสด</span>
+                                                <% } %>
+                            </td>
+                            <td>
+                                <ul style="margin: 0; padding-left: 20px; color: var(--text-muted); font-size: 14px;">
+                                    <% sale.items.forEach(item=> { %>
+                                        <li>
+                                            <%= item.product ? item.product.name : 'สินค้าถูกลบ' %>
+                                                x <%= item.qty %>
+                                                    (@<%= item.price %> ฿)
+                                        </li>
+                                        <% }) %>
+                                </ul>
+                            </td>
+                            <td style="text-align: right; font-size: 14px;">
+                                <div style="color: var(--text-muted); text-decoration: line-through; font-size: 12px;">
+                                    <%= sale.discount> 0 ? sale.totalAmount.toLocaleString() + ' ฿' : '' %>
+                                </div>
+                                <div style="color: var(--danger); font-size: 11px;">
+                                    <%= sale.discount> 0 ? '-' + sale.discount.toLocaleString() + ' ฿' : '' %>
+                                </div>
+                                <div style="color: var(--success); font-weight: 600;">
+                                    <%= sale.netAmount.toLocaleString() %> ฿
+                                </div>
+                            </td>
+                        </tr>
+                        <% }) %>
+
+                </table>
+                <% } %>
+
+    </div>

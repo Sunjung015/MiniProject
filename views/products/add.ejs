@@ -1,0 +1,96 @@
+<%- include("../partials/navbar") %>
+
+    <div class="login-container" style="max-width: 600px; margin-top: 40px; text-align: left;">
+        <h2 style="text-align: center; margin-bottom: 24px;">➕ เพิ่มสินค้า</h2>
+
+        <form action="/products/add" method="POST">
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; color: var(--text-muted);">ชื่อสินค้า:</label>
+                <input type="text" name="name" required>
+            </div>
+
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; color: var(--text-muted);">ราคาทุน:</label>
+                <input type="number" name="costPrice" required>
+            </div>
+
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; color: var(--text-muted);">ราคาขาย:</label>
+                <input type="number" name="sellingPrice" required>
+            </div>
+
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; color: var(--text-muted);">จำนวนคงเหลือ:</label>
+                <input type="number" name="stock" required>
+            </div>
+
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; color: var(--text-muted);">หมวดหมู่:</label>
+                <input type="text" name="category">
+            </div>
+
+            <div style="margin-bottom: 25px;">
+                <label style="display: block; margin-bottom: 5px; color: var(--text-muted);">ลิงก์รูปภาพ (URL):</label>
+                <input type="text" name="imageUrl" placeholder="http://...">
+            </div>
+
+            <hr style="border: 0; border-top: 1px solid var(--border); margin: 25px 0;">
+            <h4 style="margin-bottom: 15px; color: var(--primary);">🎁 ตั้งค่าโปรโมชั่น (Optional)</h4>
+
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; color: var(--text-muted);">ประเภทโปรโมชั่น:</label>
+                <select name="promotionType" id="promoType" onchange="togglePromoFields()"
+                    style="width: 100%; padding: 10px; border-radius: 4px; background: #1e293b; color: white; border: 1px solid var(--border);">
+                    <option value="none">ไม่มีโปรโมชั่น</option>
+                    <option value="buy2get1">ซื้อ 2 แถม 1 (Buy 2 Get 1)</option>
+                    <option value="bulk">ซื้อครบจำนวนแล้วลดราคา (Bulk Discount)</option>
+                </select>
+            </div>
+
+            <div id="promoThresholdGroup" style="display: none; margin-bottom: 15px;">
+                <label id="thresholdLabel"
+                    style="display: block; margin-bottom: 5px; color: var(--text-muted);">จำนวนที่ต้องซื้อ
+                    (Threshold):</label>
+                <input type="number" name="promoThreshold" value="0">
+                <small id="thresholdHelp" style="color: var(--text-muted);"></small>
+            </div>
+
+            <div id="promoValueGroup" style="display: none; margin-bottom: 25px;">
+                <label style="display: block; margin-bottom: 5px; color: var(--text-muted);">ส่วนลดต่อหน่วย (฿):</label>
+                <input type="number" name="promoDiscountValue" value="0">
+                <small style="color: var(--text-muted);">เช่น ลดชิ้นละ 2 บาท เมื่อซื้อครบตามจำนวน</small>
+            </div>
+
+            <script>
+                function togglePromoFields() {
+                    const type = document.getElementById('promoType').value;
+                    const thresholdGroup = document.getElementById('promoThresholdGroup');
+                    const valueGroup = document.getElementById('promoValueGroup');
+                    const thresholdLabel = document.getElementById('thresholdLabel');
+                    const thresholdHelp = document.getElementById('thresholdHelp');
+
+                    if (type === 'none') {
+                        thresholdGroup.style.display = 'none';
+                        valueGroup.style.display = 'none';
+                    } else if (type === 'buy2get1') {
+                        thresholdGroup.style.display = 'block';
+                        valueGroup.style.display = 'none';
+                        thresholdLabel.innerText = "จำนวนที่ซื้อ (เพื่อแถม 1):";
+                        thresholdHelp.innerText = "เช่น ใส่ 2 หมายถึง ซื้อ 2 แถม 1 (หยิบ 3 จ่าย 2)";
+                        document.getElementsByName('promoThreshold')[0].value = 2;
+                    } else if (type === 'bulk') {
+                        thresholdGroup.style.display = 'block';
+                        valueGroup.style.display = 'block';
+                        thresholdLabel.innerText = "ซื้อครบจำนวน (ชิ้น):";
+                        thresholdHelp.innerText = "เช่น ใส่ 5 หมายถึง เมื่อซื้อครบ 5 ชิ้นขึ้นไป ถึงจะได้รับส่วนลด";
+                    }
+                }
+            </script>
+
+            <button type="submit" style="width: 100%;">บันทึกสินค้า</button>
+
+            <div style="text-align: center; margin-top: 15px;">
+                <a href="/products" style="color: var(--text-muted); font-size: 14px;">← กลับไปหน้ารายการสินค้า</a>
+            </div>
+        </form>
+    </div>

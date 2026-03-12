@@ -1,0 +1,155 @@
+<%- include("../partials/navbar") %>
+
+    <div style="padding:40px; max-width: 1200px; margin: 0 auto;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h2>💰 หน้าขายสินค้า (Sale)</h2>
+        </div>
+
+        <form action="/sales/add" method="POST"
+            style="background-color: var(--panel-bg); padding: 20px; border-radius: 8px; border: 1px solid var(--border); margin-bottom: 30px; display: flex; gap: 15px; align-items: flex-end; flex-wrap: wrap;">
+            <div style="flex: 1; min-width: 300px;">
+                <label
+                    style="display: block; margin-bottom: 5px; color: var(--text-muted); font-size: 14px;">เลือกสินค้า:</label>
+                <select name="productId">
+                    <% products.forEach(p=> { %>
+                        <option value="<%= p._id %>">
+                            <%= p.name %> (ราคา: <%= p.sellingPrice %> ฿, เหลือ: <%= p.stock %>)
+                        </option>
+                        <% }) %>
+                </select>
+            </div>
+
+            <div style="width: 120px;">
+                <label
+                    style="display: block; margin-bottom: 5px; color: var(--text-muted); font-size: 14px;">จำนวน:</label>
+                <input type="number" name="quantity" min="1" value="1" required>
+            </div>
+
+            <button type="submit" class="btn btn-success" style="height: 42px;">➕ เพิ่มใส่ตะกร้า</button>
+        </form>
+
+        <hr>
+
+        <h3 style="margin: 30px 0 15px 0;">🛒 ตะกร้าสินค้า</h3>
+
+        <% if(cart.length===0){ %>
+            <div
+                style="text-align: center; padding: 40px; background-color: var(--panel-bg); border-radius: 8px; border: 1px solid var(--border);">
+                <p style="color: var(--text-muted); margin: 0; font-size: 16px;">ไม่มีสินค้าในตะกร้า</p>
+            </div>
+            <% } else { %>
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 100px; text-align: center;">รูปภาพ</th>
+                            <th>สินค้า</th>
+                            <th style="text-align: center;">จำนวน</th>
+                            <th style="text-align: right;">ราคาต่อหน่วย</th>
+                            <th style="text-align: right;">รวม (บาท)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% let total=0; %>
+                            <% cart.forEach(item=> { %>
+                                <% let itemSubtotal=item.price * item.quantity; let itemDiscount=0; let promoLabel="" ;
+                                    if (item.promotionType==='buy2get1' && item.promoThreshold> 0) {
+                                    const setSize = item.promoThreshold + 1;
+                                    const freeItems = Math.floor(item.quantity / setSize);
+                                    itemDiscount = freeItems * item.price;
+                                    if(freeItems > 0) promoLabel = `ซื้อ ${item.promoThreshold} แถม 1 (ลด
+                                    -${itemDiscount}฿)`;
+                                    } else if (item.promotionType === 'bulk' && item.quantity >= item.promoThreshold) {
+                                    itemDiscount = item.quantity * item.promoDiscountValue;
+                                    if(itemDiscount > 0) promoLabel = `ซื้อครบ ${item.promoThreshold} ชิ้น (ลดชิ้นละ
+                                    ${item.promoDiscountValue}฿)`;
+                                    }
+
+                                    const finalSubtotal = itemSubtotal - itemDiscount;
+                                    total += finalSubtotal;
+                                    %>
+                                    <tr>
+                                        <td style="text-align: center;">
+                                            <% if(item.imageUrl) { %>
+                                                <img src="<%= item.imageUrl %>" alt="<%= item.name %>"
+                                                    style="max-width: 60 -px; max-height: 60px; object-fit: cover; border-radius: 4px;">
+                                                <% } else { %>
+                                                    <div
+                                                        style="width: 40px; height: 40px; background-color: var(--bg-color); display: flex; align-items: center; justify-content: center; border-radius: 4px; color: var(--text-muted); font-size: 10px; margin: 0 auto; border: 1px solid var(--border);">
+                                                        📦</div>
+                                                    <% } %>
+                                        </td>
+                                        <td>
+                                            <strong>
+                                                <%= item.name %>
+                                            </strong>
+                                            <% if (promoLabel) { %>
+                                                <div style="font-size: 12px; color: #fbbf24; margin-top: 4px;">
+                                                    <%= promoLabel %>
+                                                </div>
+                                                <% } %>
+                                        </td>
+                                        <td style="text-align: center;">
+                                            <%= item.quantity %>
+                                        </td>
+                                        <td style="text-align: right; color: var(--text-muted);">
+                                            <%= item.price %> ฿
+                                        </td>
+                                        <td style="text-align: right; color: var(--primary); font-weight: 500;">
+                                            <% if (itemDiscount> 0) { %>
+                                                <div
+                                                    style="text-decoration: line-through; color: var(--text-muted); font-size: 12px;">
+                                                    <%= itemSubtotal %> ฿
+                                                </div>
+                                                <% } %>
+                                                    <%= finalSubtotal %> ฿
+                                        </td>
+                                    </tr>
+                                    <% }) %>
+
+                                        <tr>
+                                            <td colspan="4"
+                                                style="text-align: right; font-size: 18px; font-weight: 500;">
+                                                ยอดรวมสุทธิ</td>
+                                            <td
+                                                style="text-align: right; font-size: 20px; color: var(--success); font-weight: 600;">
+                                                <%= total.toLocaleString() %> ฿
+                                            </td>
+                                        </tr>
+                    </tbody>
+                </table>
+
+                <div style="display: flex; justify-content: flex-end; margin-top: 30px;">
+                    <form action="/sales/pay" method="POST"
+                        style="background-color: var(--panel-bg); padding: 30px; border-radius: 12px; border: 1px solid var(--border); max-width: 400px; width: 100%; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);">
+                        <h4 style="margin: 0 0 20px 0; border-bottom: 1px solid var(--border); padding-bottom: 10px;">💳
+                            ยืนยันการสั่งซื้อ</h4>
+
+                        <div style="margin-bottom: 20px;">
+                            <label
+                                style="display: block; margin-bottom: 8px; color: var(--text-muted); font-size: 14px;">ช่องทางการชำระเงิน:</label>
+                            <select name="paymentMethod" style="width: 100%;">
+                                <option value="cash">💵 เงินสด (Cash)</option>
+                                <option value="transfer">📱 โอนเงิน (Transfer)</option>
+                            </select>
+                        </div>
+
+                        <div style="margin-bottom: 25px;">
+                            <label
+                                style="display: block; margin-bottom: 8px; color: var(--text-muted); font-size: 14px;">เบอร์โทรศัพสมาชิก
+                                (ถ้ามี):</label>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <input type="text" name="memberPhone" style="width: 100%;"
+                                <span style="font-size: 20px;">📱</span>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary"
+                            style="width: 100%; font-size: 18px; padding: 15px;">
+                            ชำระเงิน <%= total.toLocaleString() %> บาท
+                        </button>
+                    </form>
+                </div>
+                <% } %>
+    </div>
+
+    </div>

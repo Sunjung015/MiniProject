@@ -1,0 +1,42 @@
+<%- include("../partials/navbar") %>
+
+    <div style="padding:40px; max-width: 1200px; margin: 0 auto;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h2>👥 จัดการข้อมูลสมาชิก</h2>
+            <a href="/members/add" class="btn btn-primary">➕ เพิ่มสมาชิก</a>
+        </div>
+
+        <table>
+            <tr>
+                <th>ชื่อสมาชิก</th>
+                <th>เบอร์โทรศัพท์</th>
+                <th>แต้มสะสม</th>
+                <th style="text-align: center;">จัดการ</th>
+            </tr>
+
+            <% members.forEach(member=> { %>
+                <tr>
+                    <td>
+                        <%= member.name %>
+                    </td>
+                    <td>
+                        <%= member.phone || "-" %>
+                    </td>
+                    <td>
+                        <%= member.point %>
+                    </td>
+                    <td style="text-align: center;">
+                        <div style="display:flex; gap: 8px; justify-content: center;">
+                            <a href="/members/edit/<%= member._id %>" class="btn btn-primary btn-sm">
+                                แก้ไข
+                            </a>
+                            <a href="/members/delete/<%= member._id %>" class="btn btn-danger btn-sm"
+                                onclick="return confirm('ลบสมาชิกนี้หรือไม่?')">
+                                ลบ
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+                <% }) %>
+        </table>
+    </div>

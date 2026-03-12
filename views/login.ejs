@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - POS System</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <div class="login-container">
+        <h2 style="margin-bottom: 25px; color: var(--primary);">เข้าสู่ระบบ POS</h2>
+
+        <% if (typeof message !=="undefined" ) { %>
+            <div
+                style="background-color: rgba(239, 68, 68, 0.1); border: 1px solid var(--danger); color: var(--danger); padding: 10px; border-radius: 6px; margin-bottom: 20px;">
+                <%= message %>
+            </div>
+            <% } %>
+
+                <form method="POST" action="/login">
+                    <div style="margin-bottom: 15px; text-align: left;">
+                        <label
+                            style="display: block; margin-bottom: 5px; color: var(--text-muted); font-size: 14px;">ชื่อผู้ใช้</label>
+                        <input type="text" name="username" placeholder="Username" required>
+                    </div>
+
+                    <div style="margin-bottom: 25px; text-align: left;">
+                        <label
+                            style="display: block; margin-bottom: 5px; color: var(--text-muted); font-size: 14px;">รหัสผ่าน</label>
+                        <input type="password" name="password" placeholder="Password" required>
+                    </div>
+
+                    <button type="submit"
+                        style="width: 100%; padding: 12px !important; font-size: 18px;">เข้าสู่ระบบ</button>
+                </form>
+    </div>
+</body>
+
+</html>

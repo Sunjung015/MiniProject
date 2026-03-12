@@ -1,0 +1,28 @@
+<%- include("../partials/navbar") %>
+
+    <div class="login-container" style="max-width: 600px; margin-top: 40px; text-align: left;">
+        <h2 style="text-align: center; margin-bottom: 24px;">➕ เพิ่มสมาชิกใหม่</h2>
+
+        <form action="/members/add" method="POST">
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; color: var(--text-muted);">ชื่อสมาชิก:</label>
+                <input type="text" name="name" required>
+            </div>
+
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; color: var(--text-muted);">เบอร์โทรศัพท์:</label>
+                <input type="text" name="phone">
+            </div>
+
+            <div style="margin-bottom: 25px;">
+                <label style="display: block; margin-bottom: 5px; color: var(--text-muted);">แต้มสะสมเริ่มต้น:</label>
+                <input type="number" name="point" value="0" min="0">
+            </div>
+
+            <button type="submit" style="width: 100%;">บันทึกข้อมูลสมาชิก</button>
+
+            <div style="text-align: center; margin-top: 15px;">
+                <a href="/members" style="color: var(--text-muted); font-size: 14px;">← กลับไปยังรายการสมาชิก</a>
+            </div>
+        </form>
+    </div>

@@ -1,0 +1,176 @@
+<%- include("partials/navbar") %>
+
+    <div style="padding: 40px; max-width: 1200px; margin: 0 auto;">
+        <% if (locals.successMsg) { %>
+            <div id="loginSuccessAlert"
+                style="background-color: #10b981; color: white; padding: 15px 25px; border-radius: 8px; margin-bottom: 25px; display: flex; align-items: center; justify-content: space-between; animation: slideIn 0.5s ease-out;">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <span style="font-size: 20px;">✅</span>
+                    <span>ลงชื่อเข้าใช้งานสำเร็จ! ยินดีต้อนรับเข้าสู่ระบบ</span>
+                </div>
+                <button onclick="document.getElementById('loginSuccessAlert').style.display='none'"
+                    style="background: none; border: none; color: white; cursor: pointer; font-size: 20px;">&times;</button>
+            </div>
+            <script>
+                setTimeout(() => {
+                    const alert = document.getElementById('loginSuccessAlert');
+                    if (alert) alert.style.display = 'none';
+                }, 3000);
+            </script>
+            <style>
+                @keyframes slideIn {
+                    from {
+                        transform: translateY(-20px);
+                        opacity: 0;
+                    }
+
+                    to {
+                        transform: translateY(0);
+                        opacity: 1;
+                    }
+                }
+            </style>
+            <% } %>
+
+                <!-- Welcome Header -->
+                <div style="margin-bottom: 40px;">
+                    <h2 style="margin: 0; font-size: 28px; color: var(--text-main);">👋 ยินดีต้อนรับกลับมา, <%=
+                            user.name %>!
+                    </h2>
+                    <p style="color: var(--text-muted); margin-top: 5px;">นี่คือสรุปข้อมูลธุรกิจของคุณในวันนี้</p>
+                </div>
+
+                <div
+                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; margin-bottom: 50px;">
+                    <div
+                        style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); padding: 25px; border-radius: 16px; color: white; box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.3);">
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                            <div>
+                                <p style="margin: 0; font-size: 14px; opacity: 0.9;">ยอดขายวันนี้</p>
+                                <h3 style="margin: 10px 0 0 0; font-size: 32px; font-weight: 700;">
+                                    <%= todayRevenue.toLocaleString() %> ฿
+                                </h3>
+                            </div>
+                            <div style="font-size: 32px;">💰</div>
+                        </div>
+                    </div>
+
+                    <!-- Total Products -->
+                    <div
+                        style="background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); padding: 25px; border-radius: 16px; color: white; box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.3);">
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                            <div>
+                                <p style="margin: 0; font-size: 14px; opacity: 0.9;">สินค้าทั้งหมด</p>
+                                <h3 style="margin: 10px 0 0 0; font-size: 32px; font-weight: 700;">
+                                    <%= totalProducts %> ชิ้น
+                                </h3>
+                            </div>
+                            <div style="font-size: 32px;">📦</div>
+                        </div>
+                    </div>
+
+                    <!-- Total Members -->
+                    <div
+                        style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); padding: 25px; border-radius: 16px; color: white; box-shadow: 0 10px 15px -3px rgba(245, 158, 11, 0.3);">
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                            <div>
+                                <p style="margin: 0; font-size: 14px; opacity: 0.9;">สมาชิกทั้งหมด</p>
+                                <h3 style="margin: 10px 0 0 0; font-size: 32px; font-weight: 700;">
+                                    <%= totalMembers %> ท่าน
+                                </h3>
+                            </div>
+                            <div style="font-size: 32px;">👥</div>
+                        </div>
+                    </div>
+                </div>
+
+                <% if (user && user.role==="owner" ) { %>
+                <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 30px; align-items: start;">
+                    <!-- Recent Sales -->
+                    <div
+                        style="background-color: var(--panel-bg); padding: 25px; border-radius: 16px; border: 1px solid var(--border);">
+                        <h3 style="margin: 0 0 20px 0; font-size: 18px; display: flex; align-items: center; gap: 10px;">
+                            🕒 รายการขายล่าสุด
+                        </h3>
+
+                        <% if(recentSales.length===0) { %>
+                            <p style="color: var(--text-muted); text-align: center; padding: 20px;">ยังไม่มีรายการขาย
+                            </p>
+                            <% } else { %>
+                                <table style="width: 100%;">
+                                    <thead>
+                                        <tr>
+                                            <th
+                                                style="text-align: left; padding: 12px; font-size: 13px; color: var(--text-muted);">
+                                                เวลา</th>
+                                            <th
+                                                style="text-align: left; padding: 12px; font-size: 13px; color: var(--text-muted);">
+                                                รายการ</th>
+                                            <th
+                                                style="text-align: right; padding: 12px; font-size: 13px; color: var(--text-muted);">
+                                                ยอดรวม</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <% recentSales.forEach(sale=> { %>
+                                            <tr>
+                                                <td
+                                                    style="padding: 12px; border-top: 1px solid var(--border); font-size: 14px;">
+                                                    <%= new Date(sale.createdAt).toLocaleTimeString('th-TH',
+                                                        {hour: '2-digit' , minute:'2-digit'}) %>
+                                                </td>
+                                                <td
+                                                    style="padding: 12px; border-top: 1px solid var(--border); font-size: 14px; color: var(--text-main);">
+                                                    <%= sale.items.length %> รายการ
+                                                        <small
+                                                            style="display: block; color: var(--text-muted); font-size: 12px;">
+                                                            <%= sale.paymentMethod==='transfer' ? 'โอนเงิน' : 'เงินสด'
+                                                                %>
+                                                        </small>
+                                                </td>
+                                                <td
+                                                    style="padding: 12px; border-top: 1px solid var(--border); text-align: right; font-weight: 600; color: var(--success);">
+                                                    <%= sale.netAmount.toLocaleString() %> ฿
+                                                </td>
+                                            </tr>
+                                            <% }) %>
+                                    </tbody>
+                                </table>
+                                <div style="margin-top: 15px; text-align: right;">
+                                    <a href="/report"
+                                        style="color: var(--primary); font-size: 14px; text-decoration: none;">ดูรายงานทั้งหมด
+                                        →</a>
+                                </div>
+                                <% } %>
+                    </div>
+                    <% } %>
+
+                    <!-- Quick Access Grid -->
+                    <div style="display: flex; flex-direction: column; gap: 20px;">
+                        <div
+                            style="background-color: var(--panel-bg); padding: 25px; border-radius: 16px; border: 1px solid var(--border);">
+                            <h3 style="margin: 0 0 20px 0; font-size: 18px;">🚀 เมนูด่วน</h3>
+                            <div style="display: flex; flex-direction: column; gap: 12px;">
+                                <a href="/sales" class="btn btn-primary"
+                                    style="text-align: center; padding: 15px; font-weight: 500;">
+                                    💳 การขายสินค้า
+                                </a>
+                                <a href="/products" class="btn"
+                                    style="text-align: center; padding: 12px; background-color: transparent !important; border: 1px solid var(--border); color: var(--text-main);">
+                                    📦 จัดการสินค้า
+                                </a>
+                                <% if(user.role==="owner" ) { %>
+                                    <a href="/employees" class="btn"
+                                        style="text-align: center; padding: 12px; background-color: transparent !important; border: 1px solid var(--border); color: var(--text-main);">
+                                        👨‍💼 จัดการพนักงาน
+                                    </a>
+                                    <% } %>
+                                        <a href="/logout" class="btn"
+                                            style="text-align: center; padding: 12px; background-color: transparent !important; border: 1px solid var(--border); color: var(--danger);">
+                                            ออกจากระบบ 🚪
+                                        </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+    </div>

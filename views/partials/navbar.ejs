@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POS System</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <nav style="padding:15px 25px; display:flex; justify-content:space-between; align-items: center;">
+        <div>
+            <a href="/dashboard" style="font-weight:bold; font-size: 1.25rem; color: var(--primary) !important;">
+                ✨ Fresh Drink POS
+            </a>
+        </div>
+
+        <div style="display: flex; gap: 20px; align-items: center;">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/products">สินค้า</a>
+            <a href="/sales">ขายสินค้า</a>
+            <a href="/members">สมาชิก</a>
+
+            <% if (user && user.role==="owner" ) { %>
+                <a href="/employees">พนักงาน</a>
+                <a href="/report">รายงาน</a>
+                <% } %>
+
+                    <span style="color: var(--text-muted); border-left: 1px solid var(--border); padding-left: 20px;">
+                        👤 <%= user ? user.name : "" %> <span
+                                style="font-size: 0.85em; background: rgba(59, 130, 246, 0.2); color: var(--primary); padding: 2px 8px; border-radius: 12px; margin-left: 5px;">
+                                <%= user ? user.role : "" %>
+                            </span>
+                    </span>
+
+                    <a href="/logout" style="color: var(--danger) !important; font-weight: 500;">Logout</a>
+        </div>
+    </nav>
